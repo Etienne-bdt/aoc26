@@ -2,9 +2,6 @@ from collections import Counter
 import argparse
 
 def main(input_file):
-    """
-    each line is a number, use a counter to count occurrences of each number.
-    """
     with open(input_file, "r") as f:
         program = f.readline().strip()
         sequence = "oygbvr"
