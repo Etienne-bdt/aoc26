@@ -1,26 +1,25 @@
-from itertools import product
+#!/usr/bin/env python
 import argparse
 import re
 from collections import deque
+from itertools import product
+
 
 def main(input_file):
     with open(input_file, "r") as f:
         line = f.read().strip().split(" ")
-    combos = (
-    c
-    for length in range(1, 4)
-    for c in product(line, repeat=length)
-    )
+    combos = (c for length in range(1, 4) for c in product(line, repeat=length))
     results = set()
     for c in combos:
         result = interpretor(instructions=c)
         if result not in results:
             results.add(result)
 
-    print("P1: ",sum(results))
+    print("P1: ", sum(results))
 
     p2 = explore(instructions=tuple(line))
-    print("P2: ",sum(p2))
+    print("P2: ", sum(p2))
+
 
 def interpretor(number=0, instructions=[]):
     for char in instructions:
@@ -38,7 +37,7 @@ def interpretor(number=0, instructions=[]):
             strs = str(number)
             for i, n in enumerate(strs):
                 if n == char[1]:
-                    strs = strs[:i] + char[-2] + strs[i+1:]
+                    strs = strs[:i] + char[-2] + strs[i + 1 :]
             number = int(strs)
         elif re.match(r"^\[oct\]$", char):
             # Octal
@@ -47,6 +46,7 @@ def interpretor(number=0, instructions=[]):
             # Backspace
             number = number // 10
     return number
+
 
 def explore(instructions):
     reachable = {0}
@@ -73,6 +73,7 @@ def parse_args():
     parser = argparse.ArgumentParser(description="Test or full input")
     parser.add_argument("--test", action="store_true", help="Use test input")
     return parser.parse_args()
+
 
 if __name__ == "__main__":
     args = parse_args()

@@ -1,6 +1,8 @@
+#!/usr/bin/env python
 import argparse
 from collections import Counter
 from math import prod
+
 
 def main(input_file):
     """
@@ -16,11 +18,11 @@ def main(input_file):
     print("Part 2:", prod(three_least_common))
 
 
-
 def parse_args():
     parser = argparse.ArgumentParser(description="Test or full input")
     parser.add_argument("--test", action="store_true", help="Use test input")
     return parser.parse_args()
+
 
 if __name__ == "__main__":
     args = parse_args()

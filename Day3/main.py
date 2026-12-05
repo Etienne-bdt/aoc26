@@ -1,8 +1,9 @@
-from functools import lru_cache
+#!/usr/bin/env python
 import argparse
+from functools import lru_cache
+
 
 def main(input_file):
-    """ """
     with open(input_file, "r") as f:
         lines = f.read().splitlines()
     coords = set(puzzle_parser(lines))
@@ -30,7 +31,7 @@ def main(input_file):
     find_neighbours_line.cache_clear()
     find_neighbours_column.cache_clear()
     for idx in coords:
-        if  idx[0] == 0 or idx[1] == 0:
+        if idx[0] == 0 or idx[1] == 0:
             continue
         preceding_squares = find_preceding_squares(idx, coords)
         for p in preceding_squares:
@@ -39,13 +40,13 @@ def main(input_file):
             # At this point, two squares are possible from this edge, one above, one under
             # If under,  idx_y += dx and idx_x -= dy and p_x += dy and p_y -= dx
             # Else, idx_y -= dx and idx_x += dy and p_x -= dy and p_y += dx
-            
-            if (
-                (idx[0]+dy, idx[1]-dx) in coords
-                and (p[0]+dy, p[1]-dx) in coords
-            ):
+
+            if (idx[0] + dy, idx[1] - dx) in coords and (
+                p[0] + dy,
+                p[1] - dx,
+            ) in coords:
                 p2 += 1
-    print(f"Part2 : {count+p2}")
+    print(f"Part2 : {count + p2}")
 
 
 def find_preceding_squares(coords_square, coords):

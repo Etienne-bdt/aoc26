@@ -1,5 +1,6 @@
-from collections import Counter
+#!/usr/bin/env python
 import argparse
+
 
 def main(input_file):
     with open(input_file, "r") as f:
@@ -9,12 +10,13 @@ def main(input_file):
     for b in barcodes:
         if set(b) == {"?"}:
             p1 += 1
-            continue 
+            continue
         p1 += find_pattern(b)
     print(p1)
 
     p2 = find_pattern(concat_barcodes(barcodes))
     print(p2)
+
 
 def concat_barcodes(barcodes):
     """
@@ -24,9 +26,9 @@ def concat_barcodes(barcodes):
 
 
 def find_pattern(barcode):
-    for k in range(1,len(barcode)+1):
-        #Check that every letter repeating each k is the same. 1, 1+k, etc... and 2, 2+k, etc... and so on.
-        #Smallest k that satisfies this is the answer.
+    for k in range(1, len(barcode) + 1):
+        # Check that every letter repeating each k is the same. 1, 1+k, etc... and 2, 2+k, etc... and so on.
+        # Smallest k that satisfies this is the answer.
         is_pattern = True
         for i in range(k):
             letter = barcode[i]
@@ -49,7 +51,6 @@ def find_pattern(barcode):
     return pattern_length
 
 
-
 def barcode_parser(lines):
     """
     Filter out all barcodes made of only ?. This reduces cost.
@@ -57,15 +58,17 @@ def barcode_parser(lines):
     barcodes = []
     for line in lines:
         barcode = line.split(" ")[0]
-        #Split each letter and then make a set.
-        barcode = [letter for letter in barcode]    
+        # Split each letter and then make a set.
+        barcode = [letter for letter in barcode]
         barcodes.append(barcode)
     return barcodes
+
 
 def parse_args():
     parser = argparse.ArgumentParser(description="Test or full input")
     parser.add_argument("--test", action="store_true", help="Use test input")
     return parser.parse_args()
+
 
 if __name__ == "__main__":
     args = parse_args()
